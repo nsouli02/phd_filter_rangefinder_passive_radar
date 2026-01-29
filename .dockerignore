@@ -1,0 +1,43 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Output files (will be saved to volume)
+*.mat
+*.png
+# Exclude output .txt files but allow input data .txt files
+*.txt
+!requirements.txt
+!data_collected_radar*.txt
+!rx2_range_values*.txt
+!matched_*.txt
+
+# Git
+.git/
+.gitignore
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Environment files (will be mounted separately)
+.env
+
+# Data directory (will be mounted separately)
+data/
+

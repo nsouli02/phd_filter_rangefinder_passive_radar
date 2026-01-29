@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  phd_filter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: phd_filter_range_finder
+    volumes:
+      # Mount data volume to save figures and output files
+      # This volume will contain: PHDFILTER_estimation_linear.mat, PHDFILTER_ground_truth2_linear.mat,
+      # drone_estimates_lat_lon.txt, trajectory_comparison.png, and other outputs
+      - ./data:/app/output
+      # Mount input data directory for reading input files
+      - ./data:/app/data
+      # Mount .env file if it exists (optional)
+      - ./.env:/app/.env:ro
+      # Mount X11 socket for GUI display
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment:
+      # Set matplotlib to TkAgg backend for interactive plotting
+      - MPLBACKEND=TkAgg
+      - FOR_DISABLE_CONSOLE_CTRL_HANDLER=1
+      - PYTHONUNBUFFERED=1
+      # Output directory for saving files (used when running in Docker)
+      - OUTPUT_DIR=/app/output
+      # X11 display forwarding
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      # Add any other environment variables here or use .env file
+    # Keep container running (remove if you want it to exit after completion)
+    stdin_open: true
+    tty: true
+    # Restart policy
+    restart: unless-stopped
+
+volumes:
+  data:
+    driver: local
+    # This creates a named volume that persists data
+    # To access files: docker run --rm -v range_finder_phd_filter_data:/data alpine ls -la /data
+    # Or use: docker volume inspect range_finder_phd_filter_data
+
